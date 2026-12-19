@@ -8,8 +8,12 @@
      что-то приходит (например, вывод с биржи), сразу забирает это на чистый
      кошелёк через transferFrom.
 
+Где запускать: лучше на сервере (VPS), внутри tmux. Скрипт должен работать без
+перерыва, пока идёт вывод с биржи, а на заражённом компьютере ключи вводить нельзя.
+Установка на Ubuntu описана в README.
+
 Запуск:
-  pip install eth-account
+  pip install eth-account                # на сервере: python3 -m venv venv && venv/bin/pip install eth-account
   python rescue_usdc.py                  # всё по шагам: проверка -> permit -> ожидание
   python rescue_usdc.py check            # только посмотреть балансы и разрешение
   python rescue_usdc.py --rpc <url>      # свой RPC Arbitrum (Alchemy, Infura и т.п.)
